@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Insights — Netflix Data Analysis{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Actionable Insights</h1>
+  <p>Key findings generated from exploratory analysis of the Netflix catalog.</p>
+</section>
+
+<section class="insights-list">
+  {% for insight in insights %}
+  <article class="insight-card">
+    <span class="insight-num">{{ loop.index }}</span>
+    <p>{{ insight }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="section takeaway-box">
+  <h2>Strategic Takeaways</h2>
+  <ul>
+    <li><strong>Content mix:</strong> Movies dominate the catalog — consider balancing with more original TV series for engagement.</li>
+    <li><strong>Recency bias:</strong> Most titles are post-2015; vintage/classic niches may be underserved.</li>
+    <li><strong>Adult focus:</strong> Mature ratings (TV-MA, R) are prevalent — family-friendly segments have room to grow.</li>
+    <li><strong>Global catalog:</strong> International movies lead genres — localization and regional licensing remain critical.</li>
+    <li><strong>Growth peak:</strong> 2019 saw the highest additions — use year-over-year trends to forecast licensing needs.</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Netflix Data Analysis{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Analytics Dashboard</h1>
+  <p>Interactive visualizations of genres, ratings, release years, and content distribution.</p>
+</section>
+
+<section class="dashboard-grid">
+  <div class="chart-card wide">
+    <h3>Content by Release Year</h3>
+    <canvas id="chartReleaseYears"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Movies vs TV Shows</h3>
+    <canvas id="chartContentType"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Top Genres</h3>
+    <canvas id="chartGenres"></canvas>
+  </div>
+  <div class="chart-card wide">
+    <h3>Rating Distribution</h3>
+    <canvas id="chartRatings"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Top Production Countries</h3>
+    <canvas id="chartCountries"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Catalog Growth (Titles Added)</h3>
+    <canvas id="chartGrowth"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Movie Duration (minutes)</h3>
+    <canvas id="chartMovieDuration"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>TV Shows by Seasons</h3>
+    <canvas id="chartTvSeasons"></canvas>
+  </div>
+</section>
+
+<section class="section static-gallery">
+  <h2 class="section-title">Static Chart Exports</h2>
+  <div class="gallery-grid">
+    <figure><img src="{{ url_for('serve_outputs', filename='01_content_type_distribution.png') }}" alt="Content types"></figure>
+    <figure><img src="{{ url_for('serve_outputs', filename='02_release_year_trends.png') }}" alt="Release years"></figure>
+    <figure><img src="{{ url_for('serve_outputs', filename='03_rating_analysis.png') }}" alt="Ratings"></figure>
+    <figure><img src="{{ url_for('serve_outputs', filename='04_genre_analysis.png') }}" alt="Genres"></figure>
+    <figure><img src="{{ url_for('serve_outputs', filename='05_country_and_catalog_growth.png') }}" alt="Countries"></figure>
+    <figure><img src="{{ url_for('serve_outputs', filename='06_duration_analysis.png') }}" alt="Duration"></figure>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

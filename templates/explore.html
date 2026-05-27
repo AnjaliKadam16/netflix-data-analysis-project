@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Explore — Netflix Data Analysis{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Explore the Catalog</h1>
+  <p>Search and filter {{ "{:,}".format(stats.total_titles) }} Netflix titles from the dataset.</p>
+</section>
+
+<section class="explore-controls">
+  <input type="search" id="searchInput" placeholder="Search title, director, or cast…" class="search-input">
+  <select id="filterType" class="filter-select">
+    <option value="">All types</option>
+    {% for t in filters.types %}
+    <option value="{{ t }}">{{ t }}</option>
+    {% endfor %}
+  </select>
+  <select id="filterRating" class="filter-select">
+    <option value="">All ratings</option>
+    {% for r in filters.ratings %}
+    <option value="{{ r }}">{{ r }}</option>
+    {% endfor %}
+  </select>
+  <select id="filterCountry" class="filter-select">
+    <option value="">All countries</option>
+    {% for c in filters.countries %}
+    <option value="{{ c }}">{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="button" id="searchBtn" class="btn btn-primary">Search</button>
+</section>
+
+<p id="resultsMeta" class="results-meta">Loading…</p>
+
+<section id="titlesGrid" class="titles-grid"></section>
+
+<nav id="pagination" class="pagination"></nav>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explore.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Home — Netflix Data Analysis{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Data Science Portfolio Project</p>
+    <h1>Netflix Catalog<br>Data Analysis</h1>
+    <p class="hero-desc">
+      Performed data cleaning and exploratory data analysis using Python, Pandas, NumPy, and Matplotlib.
+      Analyzed trends in genres, ratings, release years, and content distribution.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View Dashboard</a>
+      <a href="{{ url_for('explore') }}" class="btn btn-outline">Browse Titles</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-value">{{ "{:,}".format(stats.total_titles) }}</span>
+    <span class="stat-label">Total Titles</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.movies_pct }}%</span>
+    <span class="stat-label">Movies ({{ "{:,}".format(stats.movies) }})</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.tv_pct }}%</span>
+    <span class="stat-label">TV Shows ({{ "{:,}".format(stats.tv_shows) }})</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.countries }}</span>
+    <span class="stat-label">Countries</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.recent_pct }}%</span>
+    <span class="stat-label">Released 2015+</span>
+  </div>
+  <div class="stat-card accent">
+    <span class="stat-value">{{ stats.top_rating }}</span>
+    <span class="stat-label">Top Rating</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">What This Project Covers</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">🧹</div>
+      <h3>Data Cleaning</h3>
+      <p>Handled missing values, parsed dates, extracted durations, and normalized genres from raw catalog data.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Exploratory Analysis</h3>
+      <p>Explored content type splits, release year trends, rating distributions, and geographic patterns.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Visual Dashboards</h3>
+      <p>Interactive charts for genres, ratings, growth over time, and duration analysis — plus static exports.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">💡</div>
+      <h3>Actionable Insights</h3>
+      <p>Generated data-driven recommendations from {{ "{:,}".format(stats.total_titles) }} titles in the catalog.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section preview-charts">
+  <h2 class="section-title">Sample Visualizations</h2>
+  <div class="chart-preview-grid">
+    <img src="{{ url_for('serve_outputs', filename='01_content_type_distribution.png') }}" alt="Content type distribution">
+    <img src="{{ url_for('serve_outputs', filename='02_release_year_trends.png') }}" alt="Release year trends">
+    <img src="{{ url_for('serve_outputs', filename='04_genre_analysis.png') }}" alt="Genre analysis">
+  </div>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-primary center-btn">See Interactive Dashboard →</a>
+</section>
+{% endblock %}

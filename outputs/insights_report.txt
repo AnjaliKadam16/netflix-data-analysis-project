@@ -1,0 +1,11 @@
+Netflix Data Analysis — Key Insights
+==================================================
+
+1. Catalog split: 69.1% Movies (5,377) vs 30.9% TV Shows (2,410).
+2. Dominant genre category: 'International Movies' leads the catalog.
+3. 70.0% of titles were released in 2015 or later — Netflix favors recent content.
+4. Most common rating: TV-MA.
+5. Top production country: United States (37.0% of titles are US-based).
+6. Peak catalog growth: 2,136 titles added in 2019.
+7. Average movie length: 99 minutes.
+8. 70.1% of catalog is mature-rated (TV-MA, R, TV-14) — strong focus on adult audiences.
